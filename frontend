@@ -1,0 +1,71 @@
+import { useState } from "react";
+
+export default function App() {
+  const [cart, setCart] = useState({
+    lumber_2x4: "",
+    rebar_4: ""
+  });
+
+  const [customer, setCustomer] = useState({
+    name: "",
+    company: "",
+    phone: ""
+  });
+
+  const submitQuote = async () => {
+    await fetch("https://YOUR-BACKEND-URL.onrender.com/quote", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ customer, items: cart })
+    });
+
+    alert("Quote request sent. Titan HD will contact you.");
+  };
+
+  return (
+    <div style={{ padding: 30, fontFamily: "Arial" }}>
+      <h1 style={{ fontSize: 36 }}>TITAN HD</h1>
+      <p>Construction Materials Supply</p>
+
+      <h2>Request Materials</h2>
+
+      <h3>Lumber</h3>
+      <input
+        placeholder="2x4 Lumber Qty"
+        onChange={(e) =>
+          setCart({ ...cart, lumber_2x4: e.target.value })
+        }
+      />
+
+      <h3>Rebar</h3>
+      <input
+        placeholder="#4 Rebar Qty"
+        onChange={(e) =>
+          setCart({ ...cart, rebar_4: e.target.value })
+        }
+      />
+
+      <h3>Your Info</h3>
+      <input placeholder="Name"
+        onChange={(e)=>setCustomer({...customer,name:e.target.value})}/>
+      <input placeholder="Company"
+        onChange={(e)=>setCustomer({...customer,company:e.target.value})}/>
+      <input placeholder="Phone"
+        onChange={(e)=>setCustomer({...customer,phone:e.target.value})}/>
+
+      <br /><br />
+
+      <button onClick={submitQuote}
+        style={{
+          padding: 15,
+          fontSize: 18,
+          background: "black",
+          color: "white"
+        }}>
+        REQUEST QUOTE
+      </button>
+    </div>
+  );
+}
