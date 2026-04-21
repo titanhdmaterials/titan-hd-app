@@ -1,0 +1,38 @@
+import express from "express";
+import cors from "cors";
+import sgMail from "@sendgrid/mail";
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+sgMail.setApiKey(process.env.SENDGRID_KEY);
+
+app.post("/quote", async (req, res) => {
+  const { customer, items } = req.body;
+
+  const message = `
+NEW QUOTE REQUEST
+
+Name: ${customer.name}
+Company: ${customer.company}
+Phone: ${customer.phone}
+
+Items:
+2x4 Lumber: ${items.lumber_2x4}
+#4 Rebar: ${items.rebar_4}
+`;
+
+  await sgMail.send({
+    to: "YOUR EMAIL",
+    from: "YOUR VERIFIED EMAIL",
+    subject: "Titan HD Quote Request",
+    text: message
+  });
+
+  res.json({ success: true });
+});
+
+app.listen(3000, () =>
+  console.log("Titan HD backend live")
+);
